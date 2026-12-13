@@ -1,0 +1,34 @@
+[project]
+name = "neural-networks-architectures-lab4"
+version = "1.0.0"
+description = "Neural Network Architectures lab 4"
+authors = [{name = "Jakub Adamczyk", email = "jadamczy@agh.edu.pl"}]
+requires-python = "==3.12.*"
+
+dependencies = [
+    "matplotlib",
+    "networkit",
+    "networkx",
+    "numpy",
+    "pandas",
+    "pyg-lib",
+    "rdkit",
+    "scikit-fingerprints>=2.1.0",
+    "scikit-learn>=1.6",
+    "torch==2.15.*",
+    "torch-geometric>=2.7",
+]
+
+[tool.uv]
+# pyg-lib (fast neighborhood sampling for NeighborLoader) is not on PyPI; PyG hosts
+# wheels per torch version. Sampling runs on CPU, so the CPU build is enough everywhere.
+find-links = ["https://data.pyg.org/whl/torch-2.15.0+cpu.html"]
+
+[dependency-groups]
+dev = [
+    # not exported to requirements.txt, it breaks Google Colab
+    "ipywidgets",
+    "notebook",
+    "pre-commit",
+    "ruff",
+]
